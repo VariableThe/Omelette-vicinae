@@ -205,6 +205,9 @@ export default function AskQuestion({ conversationId }: ChatProps) {
     setSearchText("");
     clearSearchBar({ clearText: true });
     
+    // This push already shows the chat. Without the flag, the auto-push effect above
+    // fires when the new question is stored and stacks a second, empty copy on top.
+    hasAutoPushed.current = true;
     push(
       <ConversationDetailView
         conversationId={activeConversationId}
